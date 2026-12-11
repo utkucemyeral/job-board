@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+<title>Job board</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2230;--muted:#6b7280;--line:#e3e6eb;--accent:#2563eb;--chip:#eef1f5;
+--top:#16a34a;--good:#3b82f6;--maybe:#c0c6cf;
+--ok-bg:#dcfce7;--ok:#166534;--plus-bg:#fef3c7;--plus:#854d0e;--warn-bg:#ffedd5;--warn:#9a3412;
+--bad-bg:#fee2e2;--bad:#991b1b;--core-bg:#ede9fe;--core:#5b21b6;--city-bg:#e0f2fe;--city:#075985;--on-bg:#dbeafe;--on:#1e3a8a}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1115;--card:#181b22;--ink:#e7e9ee;--muted:#9aa3b2;--line:#2a2f3a;
+--chip:#232833;--accent:#3b82f6;--maybe:#4b5563;--ok-bg:#14361f;--ok:#86efac;--plus-bg:#3a2f0b;--plus:#fde68a;
+--warn-bg:#3b2410;--warn:#fdba74;--bad-bg:#3b1515;--bad:#fca5a5;--core-bg:#2a2147;--core:#c4b5fd;
+--city-bg:#0c2c3d;--city:#7dd3fc;--on-bg:#1e3a8a;--on:#dbeafe}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 90px}
+a{color:var(--accent)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 8px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:650;font-size:15px;cursor:pointer;white-space:nowrap}
+.primary:hover{filter:brightness(1.08)}.primary:disabled{opacity:.75;cursor:default}
+.primary.confirm{background:#d97706}
+.goal{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px;cursor:pointer;font-weight:650;white-space:nowrap}
+.goal .dots{letter-spacing:1px;margin-left:6px;font-size:12px;color:var(--muted)}
+.goal.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}.goal.done .dots{color:var(--ok)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 10px}
+.gctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gctl button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.gctl b{font-size:20px;min-width:26px;text-align:center}
+.week{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+.week div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.week i{display:block;margin:0 auto 4px;width:70%;border-radius:5px;background:var(--chip);min-height:4px}
+.week i.full{background:var(--top)}.week i.part{background:var(--good)}
+.runbanner{border-radius:14px;padding:11px 14px;margin:6px 0 10px;background:var(--on-bg);color:var(--on);font-size:14px}
+.runbanner.ok{background:var(--ok-bg);color:var(--ok)}.runbanner.err{background:var(--bad-bg);color:var(--bad)}
+.runrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spin{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;background:rgba(127,127,127,.25);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar div{height:100%;background:currentColor;border-radius:9px;transition:width .8s}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:9px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{font-weight:700;margin-left:4px;opacity:.75}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:12px 0}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
+.fl{font-size:11px;color:var(--muted);width:84px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.fc{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.fc.on{background:var(--on-bg);border-color:transparent;color:var(--on);font-weight:600}
+.fc .n{opacity:.65;font-size:12px;margin-left:2px}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.search input,.search select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px}
+.search input{flex:1;min-width:150px}
+.qbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 12px;font-size:14px;cursor:pointer;font-weight:600}
+#fbox>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--muted);padding:4px 2px}
+.summary{color:var(--muted);font-size:13px;margin:12px 2px 4px}
+details.tier{margin:10px 0 4px}
+details.tier>summary{cursor:pointer;font-size:18px;font-weight:750;padding:8px 2px;list-style:none}
+details.tier>summary::-webkit-details-marker{display:none}
+details.tier>summary:before{content:"▾ ";color:var(--muted);font-size:14px}
+details.tier:not([open])>summary:before{content:"▸ "}
+.cnt{font-size:14px;color:var(--muted);font-weight:600}
+.more{display:block;width:100%;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:12px;padding:10px;cursor:pointer;font-size:14px;margin:6px 0}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--maybe);border-radius:14px;padding:12px 12px 12px 10px;margin:8px 0;transition:opacity .16s,transform .16s}
+.card.t-top{border-left-color:var(--top)}.card.t-good{border-left-color:var(--good)}
+.card.gone{opacity:0;transform:translateX(40px)}
+.score{min-width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--chip);font-size:14px}
+.t-top .score{background:var(--ok-bg);color:var(--ok)}.t-good .score{background:var(--on-bg);color:var(--on)}
+.main{flex:1;min-width:0}
+.title{font-weight:680;font-size:16px;color:var(--ink);text-decoration:none}
+.title:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:13px;margin:2px 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.plus{background:var(--plus-bg);color:var(--plus)}
+.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--bad-bg);color:var(--bad)}
+.core{background:var(--core-bg);color:var(--core)}.city{background:var(--city-bg);color:var(--city)}
+.ev{font-size:12px;color:var(--muted);margin-top:5px;font-style:italic}
+.acts{display:flex;flex-direction:column;gap:6px}
+.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;cursor:pointer;font-size:14px;white-space:nowrap}
+.b-save:hover{background:var(--on-bg)}.b-apply:hover{background:var(--ok-bg)}.b-no:hover{background:var(--bad-bg)}
+.new{font-size:10px;font-weight:800;background:#f59e0b;color:#fff;border-radius:5px;padding:1px 5px;vertical-align:2px}
+.pill{font-size:11px;background:var(--chip);border-radius:5px;padding:1px 6px;color:var(--muted);vertical-align:2px}
+.old{font-size:11px;color:var(--warn);margin-left:4px}
+.track{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px}
+.track select,.track input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px}
+.note{width:100%;margin-top:8px;padding:7px 9px;border:1px dashed var(--line);border-radius:9px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.4;resize:vertical;min-height:38px}
+.st-interview{background:var(--on-bg)!important;color:var(--on)!important}.st-offer{background:var(--ok-bg)!important;color:var(--ok)!important}
+.st-rejected,.st-withdrawn{background:var(--chip)!important;color:var(--muted)!important}
+.empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:16px}
+.setup{max-width:460px;margin:8vh auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.setup label{display:block;font-size:13px;font-weight:650;margin:12px 0 4px}
+.setup input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px}
+.setup .primary{width:100%;margin-top:16px}
+.smsg{margin-top:10px;font-size:14px;color:var(--bad)}
+.small{font-size:12px;color:var(--muted)}
+footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+footer details{margin:8px 0}footer summary{cursor:pointer;color:var(--ink)}
+footer li{margin:3px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tools .b{font-size:13px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.3);z-index:40;font-size:14px;max-width:92vw}
+#toast button{background:transparent;border:1px solid #6b7280;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(10,12,16,.62);z-index:30;display:flex;align-items:center;justify-content:center;padding:12px}
+.qbox{background:var(--card);border-radius:20px;max-width:640px;width:100%;padding:16px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:box-shadow .15s}
+.qbox.fx-save{box-shadow:0 0 0 4px var(--good),0 20px 60px rgba(0,0,0,.35)}.qbox.fx-no{box-shadow:0 0 0 4px #ef4444,0 20px 60px rgba(0,0,0,.35)}
+.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.qbar{height:5px;background:var(--chip);border-radius:9px;overflow:hidden;margin-bottom:12px}.qbar div{height:100%;background:var(--accent)}
+#qcard{min-height:170px;touch-action:pan-y}
+#qcard .qt{font-size:21px;font-weight:750;line-height:1.25;margin:4px 0}
+#qcard .open{display:inline-block;margin-top:12px;font-weight:600;text-decoration:none}
+.qtier{font-size:13px;font-weight:700}
+.qbtns{display:grid;grid-template-columns:1fr .7fr 1fr;gap:10px;margin-top:16px}
+.qb{border:0;border-radius:14px;padding:13px 6px;font-size:22px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
+.qb small{font-size:12px;font-weight:600}
+.q-no{background:#ef4444}.q-skip{background:#6b7280}.q-save{background:#2563eb}
+.qhint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+.form label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}
+.form input{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:15px}
+.form .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+body.noscroll{overflow:hidden}
+@media (max-width:640px){
+ .card{flex-wrap:wrap}.acts{flex-direction:row;width:100%;justify-content:flex-end}
+ .bl{display:none}.b{padding:8px 14px;font-size:16px}.score{min-width:34px;height:34px}
+ .fl{width:100%;margin-top:4px}h1{font-size:19px}.primary{padding:10px 12px}
+ .hr{width:100%}.hr .primary{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="setup" class="setup" hidden>
+  <h1>🗂️ Job board</h1>
+  <p>Connect this page to your private <b>job-hunter</b> repository. You do this once on each device.</p>
+  <label for="s-owner">GitHub user name</label><input id="s-owner" autocomplete="off" autocapitalize="off">
+  <label for="s-repo">Repository</label><input id="s-repo" value="job-hunter" autocomplete="off" autocapitalize="off">
+  <label for="s-token">Token</label><input id="s-token" type="password" placeholder="github_pat_..." autocomplete="off">
+  <button class="primary" data-act="connect">Connect</button>
+  <div id="s-msg" class="smsg"></div>
+  <p class="small">The token is saved only in this browser. It can only touch your job-hunter repository.</p>
+</section>
+
+<section id="app" hidden>
+<header class="top">
+  <div><h1>🗂️ Job board</h1><div class="sub"><span id="sync"></span> · <span id="lastsearch"></span></div></div>
+  <div class="hr">
+    <button class="goal" id="goalBtn" data-act="goalpanel"></button>
+    <button class="primary" id="runBtn" data-act="run">🔎 Find new jobs</button>
+  </div>
+</header>
+<div class="panel" id="goalPanel" hidden></div>
+<div class="runbanner" id="runBanner" hidden></div>
+<nav class="tabs">
+  <button class="tab" data-act="view" data-view="main">📥 New<span class="n"></span></button>
+  <button class="tab" data-act="view" data-view="backlog">🗂️ Backlog<span class="n"></span></button>
+  <button class="tab" data-act="view" data-view="short">⭐ Queue<span class="n"></span></button>
+  <button class="tab" data-act="view" data-view="applied">📨 Applied<span class="n"></span></button>
+  <button class="tab" data-act="view" data-view="no">🗑️ Removed<span class="n"></span></button>
+</nav>
+<section class="filters" id="filters">
+  <div class="search">
+    <input type="search" id="q" placeholder="Search title, company or city">
+    <select id="sort"><option value="fit">Best fit first</option><option value="new">Newest first</option></select>
+    <button class="qbtn" data-act="quick">⚡ Quick sort</button>
+  </div>
+  <details id="fbox"><summary id="fsum">🎛️ Filters</summary>
+    <div class="frow" id="f-city"></div><div class="frow" id="f-german"></div>
+    <div class="frow" id="f-exp"></div><div class="frow" id="f-fam"></div>
+  </details>
+</section>
+<main id="list"></main>
+<footer>
+  <div id="stats"></div>
+  <details><summary>How is the fit score made?</summary><div id="how"></div></details>
+  <details><summary>How does the board work?</summary><ul>
+    <li><b>📥 New:</b> jobs you have not decided on, posted in the last 3 days. A job that just arrived stays here at least 1 day.</li>
+    <li><b>🗂️ Backlog:</b> relevant jobs you did not decide on in time. They leave the board 16 days after posting.</li>
+    <li><b>⭐ Queue:</b> jobs you want to apply to. <b>📨 Applied:</b> your application log with status and notes.</li>
+    <li>A job you removed, queued or applied to never comes back from the search.</li>
+    <li>Your decisions are saved in your private repository, so every device sees the same board.</li>
+  </ul></details>
+  <div class="tools">
+    <button class="b" data-act="phonelink">📱 Copy setup link for your phone</button>
+    <button class="b" data-act="reload">🔄 Reload data</button>
+    <button class="b" data-act="disconnect">🔌 Disconnect this device</button>
+  </div>
+</footer>
+</section>
+</div>
+
+<div class="overlay" id="quick" hidden>
+  <div class="qbox" id="qbox">
+    <div class="qtop"><span id="qprog"></span><button class="b" data-q="close">✕ Close</button></div>
+    <div class="qbar"><div id="qbarfill"></div></div>
+    <div id="qcard"></div>
+    <div class="qbtns">
+      <button class="qb q-no" data-q="no">✕<small>Not for me</small></button>
+      <button class="qb q-skip" data-q="skip">⤵<small>Later</small></button>
+      <button class="qb q-save" data-q="save">⭐<small>Queue</small></button>
+    </div>
+    <div class="qhint">Keyboard: ← not for me · → queue · ↓ later · ↑ undo · Enter opens the ad · Esc closes. On a phone you can swipe.</div>
+  </div>
+</div>
+
+<div class="overlay" id="addForm" hidden>
+  <div class="qbox form">
+    <div class="qtop"><b>Add an application</b><button class="b" data-act="closeadd">✕</button></div>
+    <div class="small">For jobs you applied to outside the board. It counts for your daily goal.</div>
+    <label for="a-title">Job title</label><input id="a-title">
+    <label for="a-company">Company</label><input id="a-company">
+    <label for="a-url">Link (optional)</label><input id="a-url" type="url" placeholder="https://...">
+    <label for="a-day">Applied on</label><input id="a-day" type="date">
+    <div class="row"><button class="b" data-act="closeadd">Cancel</button><button class="primary" data-act="saveadd">Add</button></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   Storage and settings
+   ===================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){ try { window.localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+function lsDel(k){ try { window.localStorage.removeItem(k); } catch(e){} }
+function lsJSON(k, d){ try { var v = JSON.parse(lsGet(k)); return v == null ? d : v; } catch(e){ return d; } }
+
+var BOARD_PATH = 'my_board.json', DB_PATH = 'jobs_db.json', WORKFLOW = 'daily.yml';
+var H = 3600000, DAY = 24 * H;
+var DEFAULT_PREFS = {cities: [], german: ['none','plus','basic','unknown'], exp: ['fits','stretch'], fams: [], sort: 'fit'};
+var CFG = lsJSON('jb.cfg', null);
+var PREFS = Object.assign({}, DEFAULT_PREFS, lsJSON('jb.prefs', {}));
+var DB = {meta: {}, jobs: []}, BY_ID = {}, BY_KEY = {};
+var BOARD = emptyBoard(), BOARD_SHA = null, LOCAL = emptyBoard();
+var PENDING = lsJSON('jb.pending', []);
+if (!Array.isArray(PENDING)) PENDING = [];
+var view = 'main', query = '', SHOW = {}, renderLater = false;
+
+function emptyBoard(){ return {version: 1, goal: 6, items: {}, order: [], updated: 0}; }
+function sanitizeBoard(b){
+  var x = emptyBoard();
+  if (b && typeof b === 'object'){
+    if (b.items && typeof b.items === 'object') x.items = b.items;
+    if (Array.isArray(b.order)) x.order = b.order;
+    if (b.goal > 0) x.goal = b.goal;
+    x.updated = b.updated || 0;
+  }
+  return x;
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* =====================================================================
+   Small helpers
+   ===================================================================== */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : '#'; }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function daysAgo(iso){ if (!iso) return null; var t = Date.parse(iso.length === 10 ? iso + 'T12:00:00' : iso); if (isNaN(t)) return null; return Math.max(0, Math.floor((Date.now() - t) / DAY + 0.5)); }
+function agoText(iso){ var n = daysAgo(iso); if (n === null) return ''; return n === 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago'; }
+function fmtDay(day){ try { return new Date(day + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); } catch(e){ return day; } }
+function fmtTime(iso){ try { var d = new Date(iso); var today = dayStr() === dayStr(d); return (today ? 'today ' : d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}) + ' ') + pad(d.getHours()) + ':' + pad(d.getMinutes()); } catch(e){ return ''; } }
+function mmss(ms){ var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function chip(text, cls){ return '<span class="chip ' + (cls || '') + '">' + esc(text) + '</span>'; }
+
+/* =====================================================================
+   Job lists: which job goes where
+   ===================================================================== */
+function indexDB(){
+  BY_ID = {}; BY_KEY = {};
+  DB.jobs.forEach(function(j){ BY_ID[j.id] = j; if (j.key) BY_KEY[j.key] = j; });
+}
+function jobOf(id){
+  var it = LOCAL.items[id];
+  return BY_ID[id] || (it && it.job) ||
+    {id: id, title: '(this job left the board)', company: '', location: '', site: '', tier: 'maybe', score: 0, family: '', city: 'other', german: 'unknown'};
+}
+function ageRef(j){ var p = j.posted ? Date.parse(j.posted + 'T00:00:00') : NaN; return isNaN(p) ? Date.parse(j.first_seen || '') : p; }
+function isFresh(j){
+  var now = Date.now(), fs = Date.parse(j.first_seen || '');
+  return (now - ageRef(j) < 3 * DAY) || (!isNaN(fs) && now - fs < DAY);
+}
+function isNew(j){ var fs = Date.parse(j.first_seen || ''); return !isNaN(fs) && Date.now() - fs < 18 * H; }
+function undecided(){ return DB.jobs.filter(function(j){ return !LOCAL.items[j.id]; }); }
+function itemsWith(st){ return Object.keys(LOCAL.items).filter(function(id){ return LOCAL.items[id] && LOCAL.items[id].st === st; }); }
+function gk(j){ return j.german === 'not_needed' ? 'none' : (j.german || 'unknown'); }
+function ek(j){ return j.exp === 'stretch' || j.exp === 'senior' ? j.exp : 'fits'; }
+function pass(j, ignore){
+  var p = PREFS;
+  if (ignore !== 'city' && p.cities.length && p.cities.indexOf(j.city) < 0) return false;
+  if (ignore !== 'german' && p.german.indexOf(gk(j)) < 0) return false;
+  if (ignore !== 'exp' && p.exp.indexOf(ek(j)) < 0) return false;
+  if (ignore !== 'fam' && p.fams.length && p.fams.indexOf(j.family) < 0) return false;
+  if (query && (j.title + ' ' + j.company + ' ' + j.location).toLowerCase().indexOf(query) < 0) return false;
+  return true;
+}
+function sorter(a, b){
+  if (PREFS.sort === 'new') return (b.first_seen || '').localeCompare(a.first_seen || '') || b.score - a.score;
+  return b.score - a.score || (b.posted || '').localeCompare(a.posted || '');
+}
+function mainAll(){ return undecided().filter(isFresh); }
+function backlogAll(){ return undecided().filter(function(j){ return !isFresh(j); }); }
+function mainList(){ return mainAll().filter(function(j){ return pass(j); }).sort(sorter); }
+function backlogList(){ return backlogAll().filter(function(j){ return pass(j); }).sort(sorter); }
+function appliedToday(){
+  var d = dayStr();
+  return itemsWith('applied').filter(function(id){ return LOCAL.items[id].applied_day === d; }).length;
+}
+
+/* =====================================================================
+   GitHub connection
+   ===================================================================== */
+function repoPath(p){ return '/repos/' + encodeURIComponent(CFG.owner) + '/' + encodeURIComponent(CFG.repo) + p; }
+function api(path, opt){
+  opt = opt || {};
+  var h = {'Authorization': 'Bearer ' + CFG.token, 'Accept': opt.accept || 'application/vnd.github+json'};
+  if (opt.body) h['Content-Type'] = 'application/json';
+  return fetch('https://api.github.com' + path, {method: opt.method || 'GET', headers: h, cache: 'no-store',
+    body: opt.body ? JSON.stringify(opt.body) : undefined}).then(function(r){
+      if (r.status === 401){ authFailed(); var e = new Error('auth'); e.auth = true; throw e; }
+      return r;
+    });
+}
+function b64ToText(b64){
+  var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function textToB64(text){
+  var bytes = new TextEncoder().encode(text), bin = '';
+  for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function readFile(path){
+  var url = repoPath('/contents/' + path + '?ref=' + encodeURIComponent(CFG.branch || 'main'));
+  var r = await api(url, {accept: 'application/vnd.github.object+json'});
+  if (r.status === 404) return {sha: null, text: null};
+  if (!r.ok) throw new Error('GitHub answered ' + r.status + ' for ' + path);
+  var j = await r.json();
+  if (j.encoding === 'base64' && j.content) return {sha: j.sha, text: b64ToText(j.content)};
+  var r2 = await api(url, {accept: 'application/vnd.github.raw+json'});
+  if (!r2.ok) throw new Error('GitHub answered ' + r2.status + ' for ' + path);
+  return {sha: j.sha, text: await r2.text()};
+}
+async function writeFile(path, text, sha, message){
+  var body = {message: message, content: textToB64(text), branch: CFG.branch || 'main'};
+  if (sha) body.sha = sha;
+  var r = await api(repoPath('/contents/' + path), {method: 'PUT', body: body});
+  if (r.status === 409 || r.status === 422){ var e = new Error('conflict'); e.conflict = true; throw e; }
+  if (r.status === 403 || r.status === 404) throw new Error('Your token cannot save. Give it "Contents: Read and write".');
+  if (!r.ok) throw new Error('GitHub answered ' + r.status);
+  return (await r.json()).content.sha;
+}
+
+/* =====================================================================
+   Your decisions: saved to my_board.json, merged safely between devices
+   ===================================================================== */
+function normalizeOrder(b){
+  var shortIds = Object.keys(b.items).filter(function(id){ return b.items[id] && b.items[id].st === 'short'; });
+  var order = (b.order || []).filter(function(id, i, a){ return shortIds.indexOf(id) >= 0 && a.indexOf(id) === i; });
+  shortIds.filter(function(id){ return order.indexOf(id) < 0; })
+    .sort(function(x, y){ return (b.items[x].at || 0) - (b.items[y].at || 0); })
+    .forEach(function(id){ order.push(id); });
+  b.order = order;
+  return b;
+}
+function applyOps(b, ops){
+  ops.forEach(function(op){
+    if (op.t === 'item'){ if (op.v) b.items[op.id] = op.v; else delete b.items[op.id]; }
+    else if (op.t === 'order') b.order = op.v.slice();
+    else if (op.t === 'goal') b.goal = op.v;
+  });
+  return normalizeOrder(b);
+}
+function rebuildLocal(){ LOCAL = applyOps(clone(BOARD), PENDING); }
+function commitOps(ops){
+  PENDING = PENDING.concat(ops);
+  lsSet('jb.pending', JSON.stringify(PENDING));
+  rebuildLocal(); render(); scheduleSave();
+}
+var saving = false, saveTimer = null, saveAgain = false;
+function scheduleSave(delay){
+  clearTimeout(saveTimer);
+  if (PENDING.length) setSync('pending');
+  saveTimer = setTimeout(save, delay == null ? 1500 : delay);
+}
+async function save(){
+  if (saving){ saveAgain = true; return; }
+  if (!PENDING.length){ setSync('saved'); return; }
+  saving = true; setSync('saving');
+  var ops = PENDING.slice();
+  try {
+    for (var attempt = 0; ; attempt++){
+      var next = applyOps(clone(BOARD), ops);
+      next.updated = Date.now();
+      try {
+        BOARD_SHA = await writeFile(BOARD_PATH, JSON.stringify(next, null, 1), BOARD_SHA,
+          'Board: ' + ops.length + ' change' + (ops.length > 1 ? 's' : ''));
+        BOARD = next;
+        PENDING = PENDING.slice(ops.length);
+        lsSet('jb.pending', JSON.stringify(PENDING));
+        cacheBoard();
+        break;
+      } catch(e){
+        if (!e.conflict || attempt >= 3) throw e;
+        await loadBoard();          // someone else saved first: take their version, add ours on top
+      }
+    }
+    rebuildLocal(); render();
+    setSync(PENDING.length ? 'pending' : 'saved');
+  } catch(e){
+    if (!e.auth){ setSync('error', e.message); clearTimeout(saveTimer); saveTimer = setTimeout(save, 15000); }
+  } finally {
+    saving = false;
+    if (saveAgain){ saveAgain = false; scheduleSave(300); }
+  }
+}
+async function loadBoard(){
+  var f = await readFile(BOARD_PATH);
+  var b = emptyBoard();
+  if (f.text){ try { b = sanitizeBoard(JSON.parse(f.text)); } catch(e){} }
+  BOARD = b; BOARD_SHA = f.sha;
+  rebuildLocal(); cacheBoard();
+}
+async function loadDB(){
+  var f = await readFile(DB_PATH);
+  var d = {};
+  if (f.text){ try { d = JSON.parse(f.text); } catch(e){ d = {}; } }
+  DB = {meta: d.meta || {}, jobs: Array.isArray(d.jobs) ? d.jobs : []};
+  indexDB();
+  if (!lsSet('jb.db', JSON.stringify(DB))) lsDel('jb.db');
+}
+function cacheBoard(){ lsSet('jb.board', JSON.stringify({b: BOARD, sha: BOARD_SHA})); }
+async function checkBoardChanges(){
+  if (saving || PENDING.length || !CFG) return;
+  try {
+    var f = await readFile(BOARD_PATH);
+    if (f.sha && f.sha !== BOARD_SHA && !saving && !PENDING.length){
+      BOARD = sanitizeBoard(JSON.parse(f.text)); BOARD_SHA = f.sha;
+      rebuildLocal(); cacheBoard(); render();
+    }
+  } catch(e){}
+}
+var SYNC = 'saved';
+function setSync(state, msg){
+  SYNC = state;
+  var t = {loading: '⏳ Loading…', saving: '⏳ Saving…', pending: '✏️ Saving soon…', saved: '☁️ All saved',
+           error: '⚠️ Not saved yet, trying again' + (msg ? ' (' + msg + ')' : '')}[state] || '';
+  $('sync').textContent = t;
+}
+
+/* =====================================================================
+   Decisions
+   ===================================================================== */
+function decide(id, st, msg){
+  var prev = LOCAL.items[id] ? clone(LOCAL.items[id]) : null;
+  var prevOrder = LOCAL.order.slice();
+  var v = null;
+  if (st){
+    v = {st: st, at: Date.now(), note: (prev && prev.note) || ''};
+    if (st !== 'no') v.job = clone(jobOf(id));
+    if (st === 'applied'){
+      v.applied_day = (prev && prev.applied_day) || dayStr();
+      v.status = (prev && prev.status) || 'applied';
+    }
+  }
+  var ops = [{t: 'item', id: id, v: v}];
+  if (st === 'short'){
+    var ord = LOCAL.order.filter(function(x){ return x !== id; });
+    if (prev && prev.st === 'applied') ord.unshift(id); else ord.push(id);
+    ops.push({t: 'order', v: ord});
+  }
+  commitOps(ops);
+  if (st === 'applied'){
+    var n = appliedToday(), g = LOCAL.goal;
+    msg = n >= g ? '🎉 ' + n + '/' + g + ' today. Daily goal reached!' : '📨 Logged. ' + n + '/' + g + ' today';
+  }
+  toast(msg, function(){ commitOps([{t: 'item', id: id, v: prev}, {t: 'order', v: prevOrder}]); });
+}
+function updateItem(id, patch){
+  var it = LOCAL.items[id];
+  if (!it) return;
+  var v = Object.assign(clone(it), patch, {at: Date.now()});
+  commitOps([{t: 'item', id: id, v: v}]);
+}
+function move(id, dir){
+  var ord = LOCAL.order.slice(), i = ord.indexOf(id), k = i + dir;
+  if (i < 0 || k < 0 || k >= ord.length) return;
+  ord[i] = ord[k]; ord[k] = id;
+  commitOps([{t: 'order', v: ord}]);
+}
+
+/* =====================================================================
+   Same job, written a bit differently? (mirror of job_key in job_hunter.py)
+   ===================================================================== */
+var GENDER = /\(?\b[mwfdx]\s*\/\s*[mwfdx](?:\s*\/\s*(?:[mwfdx]|div\w*))?\b\)?|\((?:all genders?|gn|alle)\)|\*in\b/gi;
+var LEGAL = /\b(gmbh|ag|se|kg|kgaa|co|inc|ltd|llc|plc|bv|b\.v|sa|s\.a|oy|ab|group|holding|deutschland|germany)\b\.?/gi;
+function normKey(t, c){
+  var n = function(x){ return x.replace(/[^a-z0-9äöüß]+/g, ' ').trim(); };
+  return n(t.toLowerCase().replace(GENDER, ' ')) + ' | ' + n(c.toLowerCase().replace(/&/g, ' ').replace(LEGAL, ' '));
+}
+function addApplication(){
+  var t = $('a-title').value.trim(), c = $('a-company').value.trim(), u = $('a-url').value.trim(), d = $('a-day').value || dayStr();
+  if (!t || !c){ toast('Please write the job title and the company.'); return; }
+  var key = normKey(t, c);
+  var same = Object.keys(LOCAL.items).filter(function(id){
+    var it = LOCAL.items[id];
+    return it && it.st === 'applied' && it.job && (it.job.key === key || (u && it.job.url === u));
+  });
+  if (same.length){ closeAdd(); toast('This one is already in your applications. Nothing added.'); return; }
+  var onBoard = BY_KEY[key] || DB.jobs.filter(function(j){ return u && j.url === u; })[0];
+  closeAdd();
+  if (onBoard){
+    var prev = LOCAL.items[onBoard.id];
+    var v = {st: 'applied', at: Date.now(), note: (prev && prev.note) || '', job: clone(onBoard), applied_day: d, status: 'applied'};
+    commitOps([{t: 'item', id: onBoard.id, v: v}]);
+    toast('This job was on your board. Marked it as applied. ' + appliedToday() + '/' + LOCAL.goal + ' today');
+    return;
+  }
+  var id = 'm-' + Date.now().toString(36);
+  var job = {id: id, key: key, title: t, company: c, url: u, location: '', site: 'Added by you', tier: 'good', score: 0,
+             family: '', city: 'other', german: 'unknown', manual: true};
+  commitOps([{t: 'item', id: id, v: {st: 'applied', at: Date.now(), note: '', job: job, applied_day: d, status: 'applied'}}]);
+  toast('📨 Added. ' + appliedToday() + '/' + LOCAL.goal + ' today');
+}
+function openAdd(){ $('a-title').value = ''; $('a-company').value = ''; $('a-url').value = ''; $('a-day').value = dayStr(); $('addForm').hidden = false; $('a-title').focus(); }
+function closeAdd(){ $('addForm').hidden = true; }
+
+/* =====================================================================
+   Cards
+   ===================================================================== */
+var CITY = {munich: 'Munich', berlin: 'Berlin', hamburg: 'Hamburg', remote: 'Remote', other: 'Other cities'};
+var GER = {none: ['✅ No German', 'ok'], not_needed: ['✅ Says no German needed', 'ok'], plus: ['🟡 German a plus', 'plus'],
+           basic: ['🟠 Basic German', 'warn'], unknown: ['⚪ German not checked', ''], required: ['🔴 Needs German', 'bad']};
+var TIERS = [['top', '🔥 Top match'], ['good', '👍 Good match'], ['maybe', '🤔 Maybe']];
+var STATUSES = [['applied', '📨 Applied'], ['interview', '🗣️ Interview'], ['offer', '🎉 Offer'],
+                ['rejected', '✕ Rejected'], ['noreply', '🔇 No answer'], ['withdrawn', '↩ Withdrawn']];
+function myYears(){ return ((DB.meta || {}).config || {}).my_years || 3; }
+function expChip(j){
+  var y = j.years;
+  if (j.exp === 'senior') return chip(y != null ? '⏱ asks ' + y + '+ yrs' : '⏱ ' + (j.li_level || 'senior level'), 'bad');
+  if (j.exp === 'stretch') return chip('⏱ asks ' + y + '+ yrs · stretch', 'warn');
+  if (y != null) return chip('⏱ asks ' + y + (y ? '+' : '') + ' yrs', 'ok');
+  if (j.exp_flag === 'entry') return chip('🌱 Entry level', 'ok');
+  if (j.exp_flag === 'several') return chip('⏱ "several years"', '');
+  return chip('⏱ years not stated', '');
+}
+function chips(j){
+  if (j.manual) return '';
+  var out = [];
+  if (j.family) out.push(chip((j.role_pts >= 4 ? '🎯 ' : '🧩 ') + j.family, j.role_pts >= 4 ? 'core' : ''));
+  if (j.city && j.city !== 'other') out.push(chip((j.city === 'remote' ? '🏠 ' : '📍 ') + CITY[j.city], 'city'));
+  if (j.remote && j.city !== 'remote') out.push(chip('🏠 Remote option', 'city'));
+  var g = GER[j.german] || GER.unknown;
+  out.push(chip(g[0], g[1]));
+  out.push(expChip(j));
+  if (j.junior && j.exp_flag !== 'entry') out.push(chip('🌱 Junior-friendly', 'ok'));
+  if (j.soft_senior) out.push(chip('⚠️ Lead/Expert title', 'warn'));
+  return out.join('');
+}
+function evidence(j){
+  var h = '';
+  if (j.german_note) h += '<div class="ev">🇩🇪 “' + esc(j.german_note) + '”</div>';
+  if (j.exp_note) h += '<div class="ev">⏱ “' + esc(j.exp_note) + '”</div>';
+  return h;
+}
+function btn(act, icon, label, cls){
+  return '<button class="b ' + (cls || '') + '" data-act="' + act + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+    icon + '<span class="bl"> ' + esc(label) + '</span></button>';
+}
+function trackRow(id, it){
+  var opts = STATUSES.map(function(s){ return '<option value="' + s[0] + '"' + (it.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('');
+  var waited = daysAgo(it.applied_day);
+  var nudge = (it.status || 'applied') === 'applied' && waited >= 14 ? chip('⏰ ' + waited + ' days, no answer yet', 'warn') : '';
+  return '<div class="track"><select data-field="status" data-id="' + esc(id) + '" class="st-' + esc(it.status || 'applied') + '">' + opts + '</select>' +
+    '<label>Applied on <input type="date" data-field="applied_day" data-id="' + esc(id) + '" value="' + esc(it.applied_day || '') + '" max="' + dayStr() + '"></label>' + nudge + '</div>' +
+    '<textarea class="note" data-field="note" data-id="' + esc(id) + '" rows="2" placeholder="Notes: contact person, answers, interview dates, salary...">' + esc(it.note || '') + '</textarea>';
+}
+function card(j, mode){
+  var it = LOCAL.items[j.id] || {};
+  var btns;
+  if (mode === 'main' || mode === 'backlog') btns = btn('save', '⭐', 'Queue', 'b-save') + btn('apply', '📨', 'Applied', 'b-apply') + btn('no', '✕', 'Not for me', 'b-no');
+  else if (mode === 'short') btns = btn('up', '▲', 'Up') + btn('down', '▼', 'Down') + btn('apply', '📨', 'Applied', 'b-apply') + btn('no', '✕', 'Remove', 'b-no');
+  else if (mode === 'applied') btns = btn(j.manual ? 'delmanual' : 'unapply', '↩', j.manual ? 'Delete' : 'Undo');
+  else btns = btn('restore', '↩', 'Back to the board');
+  var tag = '';
+  if ((mode === 'main' || mode === 'backlog') && isNew(j)) tag = ' <span class="new">NEW</span>';
+  if (mode === 'short' && it.at) tag = ' <span class="pill">queued ' + fmtDay(dayStr(new Date(it.at))) + '</span>';
+  if ((mode === 'short' || mode === 'applied') && !BY_ID[j.id] && !j.manual) tag += '<span class="old">older ad, may be closed</span>';
+  var meta = [j.company, j.location, j.site, j.manual ? '' : agoText(j.posted || j.first_seen)].filter(Boolean).map(esc).join(' · ');
+  var title = j.url ? '<a class="title" href="' + esc(safeUrl(j.url)) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' : '<span class="title">' + esc(j.title) + '</span>';
+  return '<article class="card t-' + esc(j.tier || 'maybe') + '" data-id="' + esc(j.id) + '">' +
+    '<div class="score" title="Fit score">' + (j.manual ? '✍️' : esc(String(Math.round((j.score || 0) * 10) / 10))) + '</div>' +
+    '<div class="main">' + title + tag + '<div class="meta">' + meta + '</div><div class="chips">' + chips(j) + '</div>' +
+    (mode === 'applied' ? trackRow(j.id, it) : evidence(j)) + '</div>' +
+    '<div class="acts">' + btns + '</div></article>';
+}
+function cards(list, mode, key, step){
+  SHOW[key] = SHOW[key] || step;
+  var h = list.slice(0, SHOW[key]).map(function(j){ return card(j, mode); }).join('');
+  if (list.length > SHOW[key]) h += '<button class="more" data-act="more" data-key="' + key + '" data-step="' + step + '">Show ' + Math.min(step, list.length - SHOW[key]) + ' more (' + (list.length - SHOW[key]) + ' left)</button>';
+  return h;
+}
+function empty(msg){ return '<div class="empty">' + msg + '</div>'; }
+
+/* =====================================================================
+   Views
+   ===================================================================== */
+function fchip(dim, val, label, on, n){
+  return '<button class="fc' + (on ? ' on' : '') + '" data-act="f" data-dim="' + dim + '" data-val="' + esc(val) + '">' +
+    esc(label) + (n === null ? '' : ' <span class="n">' + n + '</span>') + '</button>';
+}
+function renderFilters(all){
+  var p = PREFS, my = myYears();
+  function n(dim, test){ return all.filter(function(j){ return test(j) && pass(j, dim); }).length; }
+  var h = '<span class="fl">City</span>' + fchip('city', '__all', 'All', !p.cities.length, null);
+  ['munich', 'berlin', 'hamburg', 'remote', 'other'].forEach(function(c){
+    h += fchip('city', c, (c === 'remote' ? '🏠 ' : '📍 ') + CITY[c], p.cities.indexOf(c) >= 0, n('city', function(j){ return j.city === c; }));
+  });
+  $('f-city').innerHTML = h;
+  h = '<span class="fl">German</span>';
+  [['none', '✅ No German'], ['plus', '🟡 A plus'], ['basic', '🟠 Basic'], ['unknown', '⚪ Not checked'], ['required', '🔴 Needs German']].forEach(function(g){
+    h += fchip('german', g[0], g[1], p.german.indexOf(g[0]) >= 0, n('german', function(j){ return gk(j) === g[0]; }));
+  });
+  $('f-german').innerHTML = h;
+  h = '<span class="fl">Experience</span>';
+  [['fits', '✅ ' + my + ' yrs or less / not stated'], ['stretch', '🟠 ' + (my + 1) + ' yrs (stretch)'], ['senior', '🔴 ' + (my + 2) + '+ yrs']].forEach(function(x){
+    h += fchip('exp', x[0], x[1], p.exp.indexOf(x[0]) >= 0, n('exp', function(j){ return ek(j) === x[0]; }));
+  });
+  $('f-exp').innerHTML = h;
+  var fams = {};
+  all.forEach(function(j){ if (j.family) fams[j.family] = (fams[j.family] || 0) + 1; });
+  h = '<span class="fl">Role</span>' + fchip('fam', '__all', 'All', !p.fams.length, null);
+  Object.keys(fams).sort(function(a, b){ return fams[b] - fams[a]; }).forEach(function(f){
+    h += fchip('fam', f, f, p.fams.indexOf(f) >= 0, n('fam', function(j){ return j.family === f; }));
+  });
+  $('f-fam').innerHTML = h;
+  var changed = p.cities.length + p.fams.length +
+    (p.german.slice().sort().join() !== DEFAULT_PREFS.german.slice().sort().join() ? 1 : 0) +
+    (p.exp.slice().sort().join() !== DEFAULT_PREFS.exp.slice().sort().join() ? 1 : 0);
+  $('fsum').textContent = '🎛️ Filters' + (changed ? ' · ' + changed + ' changed' : ' · default (no "needs German", no ' + (my + 2) + '+ yrs)');
+}
+function toggleFilter(dim, val){
+  var key = {city: 'cities', german: 'german', exp: 'exp', fam: 'fams'}[dim];
+  var arr = PREFS[key].slice();
+  if (val === '__all') arr = [];
+  else if (arr.indexOf(val) >= 0) arr = arr.filter(function(x){ return x !== val; });
+  else arr.push(val);
+  PREFS[key] = arr; SHOW = {};
+  lsSet('jb.prefs', JSON.stringify(PREFS)); render();
+}
+function hiddenNote(all, shown){
+  var n = all.length - shown.length;
+  return n ? ' · ' + n + ' hidden by filters · <a href="#" data-act="reset">reset filters</a>' : '';
+}
+function renderMain(){
+  var all = mainAll(), shown = mainList();
+  renderFilters(all);
+  if (!DB.jobs.length) return empty('No jobs yet.<br>Press 🔎 <b>Find new jobs</b>, or wait for the morning search.');
+  if (!all.length) return empty('🎉 Nothing new to sort.<br>New jobs arrive every weekday morning, or press 🔎 Find new jobs.');
+  var h = '<div class="summary">Posted in the last 3 days · <b>' + shown.length + '</b> to sort' + hiddenNote(all, shown) + '</div>';
+  if (!shown.length) return h + empty('No jobs match these filters.');
+  if (PREFS.sort === 'new') return h + cards(shown, 'main', 'main-all', 20);
+  TIERS.forEach(function(t){
+    var g = shown.filter(function(j){ return j.tier === t[0]; });
+    if (g.length) h += '<details class="tier" open><summary>' + t[1] + ' <span class="cnt">' + g.length + '</span></summary>' + cards(g, 'main', 'main-' + t[0], 12) + '</details>';
+  });
+  return h;
+}
+function renderBacklog(){
+  var all = backlogAll(), shown = backlogList();
+  renderFilters(all);
+  if (!all.length) return empty('Backlog is empty.<br>Jobs you do not decide on within 3 days land here.');
+  var h = '<div class="summary">Relevant jobs you did not decide on yet. They leave the board 16 days after posting · <b>' + shown.length + '</b> here' + hiddenNote(all, shown) + '</div>';
+  return h + (shown.length ? cards(shown, 'backlog', 'backlog', 25) : empty('No jobs match these filters.'));
+}
+function renderShort(){
+  var ids = LOCAL.order;
+  if (!ids.length) return empty('Your queue is empty.<br>Tap ⭐ on a job to add it here.');
+  return '<div class="summary">Jobs you want to apply to, in order. Tap 📨 after you apply.</div>' +
+    ids.map(function(id){ return card(jobOf(id), 'short'); }).join('');
+}
+function renderApplied(){
+  var ids = itemsWith('applied').sort(function(a, b){
+    return (LOCAL.items[b].applied_day || '').localeCompare(LOCAL.items[a].applied_day || '') || (LOCAL.items[b].at || 0) - (LOCAL.items[a].at || 0);
+  });
+  var count = {};
+  ids.forEach(function(id){ var s = LOCAL.items[id].status || 'applied'; count[s] = (count[s] || 0) + 1; });
+  var h = '<div class="summary" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b>' + ids.length + '</b> applications' +
+    STATUSES.slice(1).filter(function(s){ return count[s[0]]; }).map(function(s){ return ' · ' + s[1] + ' ' + count[s[0]]; }).join('') +
+    '</span><button class="b" data-act="add">➕ Add an application</button></div>';
+  if (!ids.length) return h + empty('No applications yet.<br>Tap 📨 on a job after you apply, or add one with ➕.');
+  return h + cards(ids.map(jobOf), 'applied', 'applied', 30);
+}
+function renderRemoved(){
+  var ids = itemsWith('no');
+  var onBoard = ids.filter(function(id){ return BY_ID[id]; }).sort(function(a, b){ return (LOCAL.items[b].at || 0) - (LOCAL.items[a].at || 0); });
+  if (!onBoard.length) return empty('Nothing removed recently.');
+  return '<div class="summary">Jobs you removed. They never come back from the search. Tap ↩ if you change your mind.' +
+    (ids.length > onBoard.length ? ' (' + (ids.length - onBoard.length) + ' older ones already left the board.)' : '') + '</div>' +
+    cards(onBoard.map(function(id){ return BY_ID[id]; }), 'no', 'no', 30);
+}
+function renderGoal(){
+  var n = appliedToday(), g = LOCAL.goal, done = n >= g;
+  var dots = '';
+  if (g <= 10) for (var i = 0; i < g; i++) dots += i < n ? '●' : '○';
+  $('goalBtn').className = 'goal' + (done ? ' done' : '');
+  $('goalBtn').innerHTML = (done ? '✅ ' : '🎯 ') + 'Today ' + n + '/' + g + (dots ? '<span class="dots">' + dots + '</span>' : '');
+  if ($('goalPanel').hidden) return;
+  var days = [], counts = {};
+  itemsWith('applied').forEach(function(id){ var d = LOCAL.items[id].applied_day; counts[d] = (counts[d] || 0) + 1; });
+  for (var k = 6; k >= 0; k--){ var d = new Date(Date.now() - k * DAY); days.push([dayStr(d), d.toLocaleDateString('en-GB', {weekday: 'short'})]); }
+  var maxv = Math.max(g, 1);
+  $('goalPanel').innerHTML = '<div class="gctl">Daily goal: <button data-act="goal-" aria-label="Lower goal">−</button><b>' + g +
+    '</b><button data-act="goal+" aria-label="Raise goal">+</button><span class="small">applications per day · saved for all your devices</span></div>' +
+    '<div class="week">' + days.map(function(x){
+      var c = counts[x[0]] || 0;
+      return '<div><i class="' + (c >= g ? 'full' : c ? 'part' : '') + '" style="height:' + Math.round(6 + 44 * Math.min(c, maxv) / maxv) + 'px"></i>' + x[1] + '<br><b>' + c + '</b></div>';
+    }).join('') + '</div>';
+}
+function renderTabs(){
+  var c = {main: mainList().length, backlog: backlogList().length, short: LOCAL.order.length, applied: itemsWith('applied').length, no: itemsWith('no').filter(function(id){ return BY_ID[id]; }).length};
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.classList.toggle('on', t.getAttribute('data-view') === view);
+    t.querySelector('.n').textContent = c[t.getAttribute('data-view')];
+  });
+}
+function render(){
+  var a = document.activeElement;
+  if (a && a.closest && a.closest('#list') && /INPUT|TEXTAREA|SELECT/.test(a.tagName)){ renderLater = true; renderGoal(); renderTabs(); return; }
+  renderLater = false;
+  renderTabs(); renderGoal(); renderHeader();
+  $('filters').hidden = !(view === 'main' || view === 'backlog');
+  $('list').innerHTML = view === 'main' ? renderMain() : view === 'backlog' ? renderBacklog() : view === 'short' ? renderShort() :
+    view === 'applied' ? renderApplied() : renderRemoved();
+}
+function renderHeader(){
+  var m = DB.meta || {};
+  $('lastsearch').textContent = m.updated ? 'Last search ' + fmtTime(m.updated) + ' · ' + (m.new || 0) + ' new' : 'No search yet';
+  var st = m.stats || {}, p = m.problems || {};
+  $('stats').innerHTML = m.updated ? 'Last search: scanned ' + (st.scanned || 0) + ' ads · not your role ' + (st.not_your_role || 0) +
+    ' · written in German ' + (st.german_text || 0) + ' · new on board ' + (st.new_on_board || 0) +
+    (Object.keys(p).length ? '<br>⚠️ Source problems: ' + Object.keys(p).map(function(k){ return esc(k) + ': ' + esc(p[k]); }).join(' · ') : '') : '';
+  var c = m.config || {}, cp = c.city_points || {}, gp = c.german_points || {}, xp = c.exp_points || {}, my = myYears();
+  function sg(x){ x = x || 0; return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x); }
+  $('how').innerHTML = '<ul>' +
+    '<li><b>Role:</b> your core roles (project, BI, digital analyst, insights, AI, forecasting) +4 · related roles +3 · other analyst roles +1</li>' +
+    '<li><b>City:</b> Munich ' + sg(cp.munich) + ' · Berlin ' + sg(cp.berlin) + ' · Hamburg ' + sg(cp.hamburg) + ' · Remote ' + sg(cp.remote) + '</li>' +
+    '<li><b>German:</b> not mentioned ' + sg(gp.none) + ' · a plus ' + sg(gp.plus) + ' · basic ' + sg(gp.basic) + ' · not checked ' + sg(gp.unknown) + ' · needs German ' + sg(gp.required) + '</li>' +
+    '<li><b>Experience:</b> junior-friendly +1 · asks ' + (my + 1) + ' years ' + sg(xp.stretch) + ' · asks ' + (my + 2) + '+ years ' + sg(xp.senior) + ' · "Lead/Expert" in title −1</li>' +
+    '<li><b>Groups:</b> 🔥 Top = ' + (c.tier_top || 8) + ' or more · 👍 Good = ' + (c.tier_good || 5) + ' or more · 🤔 Maybe = the rest</li></ul>';
+}
+
+/* =====================================================================
+   "Find new jobs" button: starts the GitHub search and watches it
+   ===================================================================== */
+var RUN = {active: null, last: null, baseline: null, mine: null, clickAt: 0, starting: false, confirm: false, durations: [], ok: true, step: '', result: null};
+var pollTimer = null, tickTimer = null;
+function dur(r){ var a = Date.parse(r.run_started_at || r.created_at), b = Date.parse(r.updated_at); return isNaN(a) || isNaN(b) ? 0 : b - a; }
+function realSearch(r){ return r.status === 'completed' && r.conclusion === 'success' && dur(r) > 90000; }
+function schedulePoll(ms){ clearTimeout(pollTimer); pollTimer = setTimeout(pollRuns, ms); }
+async function pollRuns(){
+  if (!CFG) return;
+  var next = 120000;
+  try {
+    var r = await api(repoPath('/actions/workflows/' + WORKFLOW + '/runs?per_page=8'));
+    if (!r.ok){ RUN.ok = false; RUN.okMsg = r.status === 404 ? 'daily.yml not found' : 'Token needs "Actions: Read and write"'; renderRun(); schedulePoll(next); return; }
+    RUN.ok = true;
+    var runs = (await r.json()).workflow_runs || [];
+    var done = runs.filter(function(x){ return x.status === 'completed'; });
+    RUN.active = runs.filter(function(x){ return x.status !== 'completed'; })[0] || null;
+    RUN.last = done.filter(realSearch)[0] || null;
+    RUN.durations = done.filter(realSearch).map(dur).slice(0, 3);
+    if (RUN.mine === 'pending' && RUN.active && Date.parse(RUN.active.created_at) >= RUN.clickAt - 60000) RUN.mine = RUN.active.id;
+    var latest = done[0] ? done[0].id : 0;
+    if (RUN.baseline === null) RUN.baseline = latest;
+    else if (latest !== RUN.baseline){ RUN.baseline = latest; await onRunFinished(done[0]); }
+    if (RUN.active){
+      next = 6000;
+      try {
+        var jr = await api(repoPath('/actions/runs/' + RUN.active.id + '/jobs'));
+        if (jr.ok){
+          var steps = (((await jr.json()).jobs || [])[0] || {}).steps || [];
+          var cur = steps.filter(function(s){ return s.status === 'in_progress'; })[0];
+          RUN.step = cur ? cur.name : '';
+        }
+      } catch(e){}
+    } else if (RUN.mine === 'pending'){
+      next = 4000;
+      if (Date.now() - RUN.clickAt > 180000){ RUN.mine = null; RUN.result = {err: 'GitHub did not start the search. Try again in a minute.'}; }
+    }
+  } catch(e){ if (e.auth) return; }
+  renderRun();
+  schedulePoll(document.hidden ? 300000 : next);
+}
+async function onRunFinished(run){
+  var wasMine = RUN.mine === run.id;
+  var before = {};
+  DB.jobs.forEach(function(j){ before[j.id] = 1; });
+  if (run.conclusion === 'success'){
+    try { await loadDB(); } catch(e){}
+    var added = DB.jobs.filter(function(j){ return !before[j.id] && !LOCAL.items[j.id]; });
+    var visible = added.filter(function(j){ return pass(j); }).length;
+    if (wasMine || added.length){
+      RUN.result = {ok: added.length ? '✨ ' + visible + ' new jobs added' + (added.length > visible ? ' (+' + (added.length - visible) + ' hidden by your filters)' : '') : 'No new jobs since the last search. Everything is up to date.'};
+    }
+    SHOW = {}; render();
+  } else if (wasMine){
+    RUN.result = {err: 'The search stopped with an error.', url: run.html_url};
+  }
+  if (wasMine) RUN.mine = null;
+  if (RUN.result) setTimeout(function(){ RUN.result = null; renderRun(); }, 12000);
+}
+async function startSearch(){
+  if (!RUN.ok){ toast(RUN.okMsg || 'Searches cannot start.'); return; }
+  if (RUN.active || RUN.starting || RUN.mine) return;
+  var last = RUN.last;
+  if (last && Date.now() - Date.parse(last.updated_at) < 20 * 60000 && !RUN.confirm){
+    RUN.confirm = true; renderRun();
+    setTimeout(function(){ RUN.confirm = false; renderRun(); }, 6000);
+    return;
+  }
+  RUN.confirm = false; RUN.starting = true; RUN.result = null; RUN.clickAt = Date.now(); renderRun();
+  var hours = 24;   // last 24 hours, or more if the last search is older (no gaps)
+  if (last){ var since = Math.ceil((Date.now() - Date.parse(last.run_started_at || last.created_at)) / H) + 2; hours = Math.min(80, Math.max(24, since)); }
+  try {
+    var r = await api(repoPath('/actions/workflows/' + WORKFLOW + '/dispatches'), {method: 'POST',
+      body: {ref: CFG.branch || 'main', inputs: {hours: String(hours), notify: 'no'}}});
+    if (r.status === 403) throw new Error('Your token cannot start searches. Give it "Actions: Read and write".');
+    if (r.status === 404) throw new Error('daily.yml was not found in your repository.');
+    if (!r.ok) throw new Error('GitHub answered ' + r.status + '.');
+    RUN.mine = 'pending';
+  } catch(e){
+    if (!e.auth) RUN.result = {err: e.message};
+  }
+  RUN.starting = false; renderRun(); schedulePoll(2500);
+}
+function renderRun(){
+  var b = $('runBtn'), banner = $('runBanner');
+  var busy = RUN.active || RUN.starting || RUN.mine === 'pending';
+  b.disabled = !!busy;
+  b.classList.toggle('confirm', RUN.confirm);
+  if (RUN.confirm) b.textContent = 'Searched ' + Math.round((Date.now() - Date.parse(RUN.last.updated_at)) / 60000) + ' min ago · tap again';
+  else if (busy) b.textContent = '⏳ Searching…';
+  else b.textContent = '🔎 Find new jobs';
+  clearInterval(tickTimer);
+  if (busy){
+    var est = RUN.durations.length ? RUN.durations.slice().sort(function(x, y){ return x - y; })[Math.floor(RUN.durations.length / 2)] : 7 * 60000;
+    var start = RUN.active ? Date.parse(RUN.active.run_started_at || RUN.active.created_at) : RUN.clickAt;
+    var queued = RUN.active && (RUN.active.status === 'queued' || RUN.active.status === 'waiting' || RUN.active.status === 'pending');
+    var who = RUN.active && RUN.active.event === 'schedule' ? ' (morning search)' : '';
+    var stepText = {'Install tools': 'Getting ready', 'Find jobs': 'Searching Indeed, LinkedIn and Arbeitnow, reading every ad', 'Save the job lists': 'Saving the new jobs'}[RUN.step] || 'Starting';
+    var tick = function(){
+      var el = Date.now() - start;
+      banner.className = 'runbanner'; banner.hidden = false;
+      banner.innerHTML = '<div class="runrow"><span class="spin"></span><b>' + (queued ? 'Waiting for the search before this one to finish' : 'Searching for new jobs' + who) + '</b><span>' + mmss(el) +
+        ' · usually about ' + Math.max(1, Math.round(est / 60000)) + ' min</span></div><div class="small" style="color:inherit;margin-top:4px">' + (queued ? 'Your search starts right after.' : esc(stepText) + '. You can keep sorting, new jobs appear by themselves.') +
+        '</div><div class="bar"><div style="width:' + Math.min(95, Math.round(100 * el / est)) + '%"></div></div>';
+    };
+    tick(); tickTimer = setInterval(tick, 1000);
+  } else if (RUN.result){
+    banner.hidden = false;
+    banner.className = 'runbanner ' + (RUN.result.err ? 'err' : 'ok');
+    banner.innerHTML = esc(RUN.result.err || RUN.result.ok) + (RUN.result.url ? ' <a href="' + esc(safeUrl(RUN.result.url)) + '" target="_blank" rel="noopener">See details on GitHub</a>' : '');
+  } else banner.hidden = true;
+}
+
+/* =====================================================================
+   Quick sort
+   ===================================================================== */
+var Q = null;
+function openQuick(){
+  var ids = (view === 'backlog' ? backlogList() : mainList()).map(function(j){ return j.id; });
+  if (!ids.length){ toast('Nothing to sort here.'); return; }
+  Q = {ids: ids, i: 0, hist: []};
+  $('quick').hidden = false; document.body.classList.add('noscroll'); showQ();
+}
+function closeQuick(){ Q = null; $('quick').hidden = true; document.body.classList.remove('noscroll'); render(); }
+function showQ(){
+  while (Q.i < Q.ids.length && LOCAL.items[Q.ids[Q.i]]) Q.i++;
+  if (Q.i >= Q.ids.length){ closeQuick(); toast('🎉 All sorted! ' + LOCAL.order.length + ' jobs in your queue.'); return; }
+  var j = BY_ID[Q.ids[Q.i]];
+  if (!j){ Q.i++; return showQ(); }
+  var tier = TIERS.filter(function(t){ return t[0] === j.tier; })[0];
+  $('qprog').textContent = (Q.i + 1) + ' of ' + Q.ids.length;
+  $('qbarfill').style.width = Math.round(100 * Q.i / Q.ids.length) + '%';
+  $('qcard').innerHTML = '<div class="qtier">' + (tier ? tier[1] : '') + ' · score ' + esc(String(j.score)) + (isNew(j) ? ' · <span class="new">NEW</span>' : '') + '</div>' +
+    '<div class="qt">' + esc(j.title) + '</div><div class="meta">' + [j.company, j.location, j.site, agoText(j.posted || j.first_seen)].filter(Boolean).map(esc).join(' · ') + '</div>' +
+    '<div class="chips">' + chips(j) + '</div>' + evidence(j) +
+    '<a class="open" href="' + esc(safeUrl(j.url)) + '" target="_blank" rel="noopener">Open the ad ↗</a>';
+}
+function flash(cls){ var q = $('qbox'); q.classList.add(cls); setTimeout(function(){ q.classList.remove(cls); }, 220); }
+function qDecide(id, st){
+  var prev = LOCAL.items[id] ? clone(LOCAL.items[id]) : null, prevOrder = LOCAL.order.slice();
+  var v = {st: st, at: Date.now(), note: ''};
+  if (st !== 'no') v.job = clone(BY_ID[id]);
+  var ops = [{t: 'item', id: id, v: v}];
+  if (st === 'short') ops.push({t: 'order', v: LOCAL.order.filter(function(x){ return x !== id; }).concat([id])});
+  commitOps(ops);
+  return function(){ commitOps([{t: 'item', id: id, v: prev}, {t: 'order', v: prevOrder}]); };
+}
+function qAct(a){
+  if (!Q) return;
+  if (a === 'close') return closeQuick();
+  if (a === 'undo'){ var h = Q.hist.pop(); if (!h) return; if (h.undo) h.undo(); Q.i = h.i; showQ(); return; }
+  if (Q.i >= Q.ids.length) return;
+  var id = Q.ids[Q.i], undo = null;
+  if (a === 'save'){ undo = qDecide(id, 'short'); flash('fx-save'); }
+  else if (a === 'no'){ undo = qDecide(id, 'no'); flash('fx-no'); }
+  Q.hist.push({i: Q.i, undo: undo}); Q.i++; showQ();
+}
+
+/* =====================================================================
+   Toast, setup, events
+   ===================================================================== */
+var toastTimer = null;
+function toast(msg, undo){
+  var t = $('toast');
+  t.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button type="button" id="undoBtn">Undo</button>' : '');
+  t.hidden = false;
+  if (undo) $('undoBtn').onclick = function(){ undo(); t.hidden = true; };
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 5000);
+}
+function showSetup(msg){
+  $('app').hidden = true; $('setup').hidden = false;
+  var host = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  $('s-owner').value = (CFG && CFG.owner) || (host ? host[1] : '');
+  $('s-repo').value = (CFG && CFG.repo) || 'job-hunter';
+  $('s-token').value = '';
+  $('s-msg').textContent = msg || '';
+}
+function authFailed(){ if (CFG){ CFG.token = ''; lsSet('jb.cfg', JSON.stringify(CFG)); } showSetup('Your token stopped working (expired or deleted). Please paste a new one.'); }
+async function connect(){
+  var c = {owner: $('s-owner').value.trim(), repo: $('s-repo').value.trim(), token: $('s-token').value.trim(), branch: 'main'};
+  if (!c.owner || !c.repo || !c.token){ $('s-msg').textContent = 'Please fill in all three fields.'; return; }
+  $('s-msg').textContent = 'Connecting…';
+  try {
+    var r = await fetch('https://api.github.com/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo),
+      {headers: {'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github+json'}, cache: 'no-store'});
+    if (r.status === 401){ $('s-msg').textContent = 'This token does not work. Copy it again from GitHub.'; return; }
+    if (!r.ok){ $('s-msg').textContent = 'Repository not found. Check the names, and that the token has access to this repository.'; return; }
+    c.branch = (await r.json()).default_branch || 'main';
+  } catch(e){ $('s-msg').textContent = 'No connection to GitHub. Check your internet.'; return; }
+  CFG = c; lsSet('jb.cfg', JSON.stringify(CFG));
+  start();
+}
+function readSetupLink(){
+  var m = location.hash.match(/#setup=([A-Za-z0-9+/=_-]+)/);
+  if (!m) return;
+  try { var c = JSON.parse(atob(m[1])); if (c.owner && c.repo && c.token){ CFG = c; lsSet('jb.cfg', JSON.stringify(CFG)); } } catch(e){}
+  history.replaceState(null, '', location.pathname + location.search);
+}
+async function start(){
+  $('setup').hidden = true; $('app').hidden = false;
+  var cachedDB = lsJSON('jb.db', null), cachedBoard = lsJSON('jb.board', null);
+  if (cachedDB && Array.isArray(cachedDB.jobs)){ DB = cachedDB; indexDB(); }
+  if (cachedBoard && cachedBoard.b){ BOARD = sanitizeBoard(cachedBoard.b); BOARD_SHA = cachedBoard.sha || null; }
+  rebuildLocal();
+  $('sort').value = PREFS.sort;
+  $('fbox').open = window.innerWidth > 640;
+  render(); setSync('loading');
+  try {
+    await Promise.all([loadBoard(), loadDB()]);
+    SHOW = {}; render();
+    setSync(PENDING.length ? 'pending' : 'saved');
+    if (PENDING.length) scheduleSave(300);
+  } catch(e){ if (!e.auth) setSync('error', e.message); }
+  pollRuns();
+}
+var lastHidden = 0;
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){ lastHidden = Date.now(); if (PENDING.length) save(); return; }
+  if (!CFG || !CFG.token) return;
+  checkBoardChanges(); schedulePoll(500);
+  if (Date.now() - lastHidden > 30 * 60000) loadDB().then(function(){ render(); }).catch(function(){});
+});
+setInterval(function(){ if (!document.hidden && CFG && CFG.token) checkBoardChanges(); }, 180000);
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b) return;
+  var act = b.getAttribute('data-act');
+  if (act === 'connect') return connect();
+  if (act === 'view'){ view = b.getAttribute('data-view'); render(); window.scrollTo(0, 0); return; }
+  if (act === 'f') return toggleFilter(b.getAttribute('data-dim'), b.getAttribute('data-val'));
+  if (act === 'reset'){ e.preventDefault(); PREFS = Object.assign({}, DEFAULT_PREFS, {sort: PREFS.sort}); query = ''; $('q').value = ''; lsSet('jb.prefs', JSON.stringify(PREFS)); SHOW = {}; render(); return; }
+  if (act === 'more'){ var k = b.getAttribute('data-key'); SHOW[k] += +b.getAttribute('data-step'); render(); return; }
+  if (act === 'quick') return openQuick();
+  if (act === 'run') return startSearch();
+  if (act === 'goalpanel'){ $('goalPanel').hidden = !$('goalPanel').hidden; renderGoal(); return; }
+  if (act === 'goal+' || act === 'goal-'){ var g = Math.max(1, Math.min(30, LOCAL.goal + (act === 'goal+' ? 1 : -1))); commitOps([{t: 'goal', v: g}]); return; }
+  if (act === 'add') return openAdd();
+  if (act === 'closeadd') return closeAdd();
+  if (act === 'saveadd') return addApplication();
+  if (act === 'reload'){ setSync('loading'); Promise.all([loadBoard(), loadDB()]).then(function(){ SHOW = {}; render(); setSync(PENDING.length ? 'pending' : 'saved'); }).catch(function(err){ if (!err.auth) setSync('error', err.message); }); return; }
+  if (act === 'phonelink'){
+    var link = location.origin + location.pathname + '#setup=' + btoa(JSON.stringify(CFG));
+    var done = function(){ toast('Copied. Open it in your phone\'s browser. It contains your token, so do not share it.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function(){ window.prompt('Copy this link:', link); });
+    else window.prompt('Copy this link:', link);
+    return;
+  }
+  if (act === 'disconnect'){
+    if (!window.confirm('Remove the token and saved data from this browser? Your board on GitHub stays.')) return;
+    ['jb.cfg', 'jb.db', 'jb.board', 'jb.pending'].forEach(lsDel); CFG = null; PENDING = []; showSetup(''); return;
+  }
+  var cardEl = b.closest('.card'), id = cardEl && cardEl.getAttribute('data-id');
+  if (!id) return;
+  var gone = function(){ cardEl.classList.add('gone'); };
+  if (act === 'save'){ gone(); decide(id, 'short', '⭐ Added to your queue'); }
+  else if (act === 'apply'){ gone(); decide(id, 'applied'); }
+  else if (act === 'no'){ gone(); decide(id, 'no', '✕ Removed. It will not come back.'); }
+  else if (act === 'unapply') decide(id, 'short', '↩ Back in your queue');
+  else if (act === 'delmanual'){ if (window.confirm('Delete this application from your log?')) decide(id, null, 'Deleted'); }
+  else if (act === 'restore') decide(id, null, '↩ Back on the board');
+  else if (act === 'up') move(id, -1);
+  else if (act === 'down') move(id, 1);
+});
+var noteTimers = {};
+function fieldChanged(el, now){
+  var f = el.getAttribute('data-field'), id = el.getAttribute('data-id');
+  if (!f || !id) return;
+  var patch = {}; patch[f] = el.value;
+  if (f === 'applied_day' && !el.value) return;
+  clearTimeout(noteTimers[id + f]);
+  if (now) updateItem(id, patch);
+  else noteTimers[id + f] = setTimeout(function(){ updateItem(id, patch); }, 900);
+}
+document.addEventListener('input', function(e){ if (e.target.getAttribute('data-field') === 'note') fieldChanged(e.target, false); });
+document.addEventListener('change', function(e){ if (e.target.getAttribute('data-field')) fieldChanged(e.target, true); });
+document.addEventListener('focusout', function(){ setTimeout(function(){ if (renderLater) render(); }, 50); });
+$('q').addEventListener('input', function(e){ query = e.target.value.trim().toLowerCase(); SHOW = {}; render(); });
+$('sort').addEventListener('change', function(e){ PREFS.sort = e.target.value; lsSet('jb.prefs', JSON.stringify(PREFS)); SHOW = {}; render(); });
+$('quick').addEventListener('click', function(e){ var b = e.target.closest('[data-q]'); if (b) qAct(b.getAttribute('data-q')); });
+$('s-token').addEventListener('keydown', function(e){ if (e.key === 'Enter') connect(); });
+document.addEventListener('keydown', function(e){
+  if (!$('addForm').hidden){ if (e.key === 'Escape') closeAdd(); if (e.key === 'Enter') addApplication(); return; }
+  if (!Q) return;
+  var k = e.key;
+  if (k === 'ArrowLeft'){ e.preventDefault(); qAct('no'); }
+  else if (k === 'ArrowRight'){ e.preventDefault(); qAct('save'); }
+  else if (k === 'ArrowDown' || k === ' '){ e.preventDefault(); qAct('skip'); }
+  else if (k === 'ArrowUp' || k === 'Backspace'){ e.preventDefault(); qAct('undo'); }
+  else if (k === 'Escape') qAct('close');
+  else if (k === 'Enter'){ var j = BY_ID[Q.ids[Q.i]]; if (j) window.open(safeUrl(j.url), '_blank', 'noopener'); }
+});
+var touchX = null;
+$('qcard').addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive: true});
+$('qcard').addEventListener('touchend', function(e){
+  if (touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (dx > 70) qAct('save'); else if (dx < -70) qAct('no');
+});
+
+readSetupLink();
+if (CFG && CFG.token) start(); else showSetup('');
+})();
+</script>
+</body>
+</html>
